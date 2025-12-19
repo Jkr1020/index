@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J Kishore Ram - Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #5e9ed6;
+            --secondary-color: #7ab3d9;
+            --accent-color: #9bc9e8;
+            --dark-bg: #2c3e50;
+            --light-bg: #f5f8fa;
+            --text-dark: #34495e;
+            --text-light: #7f8c8d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            color: var(--text-dark);
+        }
+
+        .navbar {
+            transition: all 0.3s ease;
+            padding: 1rem 0;
+            background-color: rgba(255, 255, 255, 0.95) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            color: var(--text-dark) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f5f8fa 100%);
+            padding: 140px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(94, 158, 214, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(122, 179, 217, 0.1) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s;
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            animation: fadeInUp 1s 0.2s both;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s 0.4s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .card {
+            border: none;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(94, 158, 214, 0.2);
+        }
+
+        .education-card, .experience-card {
+            margin-bottom: 2rem;
+            padding: 2rem;
+        }
+
+        .timeline-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            position: absolute;
+            left: -6px;
+            top: 8px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            border-left: 2px solid var(--accent-color);
+            margin-bottom: 2rem;
+        }
+
+        .date-badge {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+ 
+        /* Tabbed Skills Section */
+        .skills-section {
+            background-color: #f8fafc;
+            padding: 80px 0;
+        }
+        
+        .skills-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .skills-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 45px;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: var(--gray-light);
+            padding: 10px;
+            border-radius: var(--radius);
+        }
+        
+        .skill-tab-btn {
+            padding: 14px 28px;
+            background-color: transparent;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--secondary);
+        }
+        
+        .skill-tab-btn:hover {
+            background-color: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+        }
+        
+        .skill-tab-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color:black;
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
+        }
+        
+        .skill-content {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 45px;
+            box-shadow: var(--shadow);
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .skill-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .skill-content-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .skill-icon {
+            font-size: 3rem;
+            margin-right: 25px;
+            color: var(--primary);
+        }
+        
+        .skill-content-title {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .skill-list {
+            list-style-type: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .skill-item {
+            background: linear-gradient(135deg, #f0f9ff, #f5f3ff);
+            padding: 20px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .skill-name {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .skill-name i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .skill-level {
+            background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+            color: var(--primary-dark);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        /* Projects Section - Single Layout with Tabs */
+        .projects-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .projects-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 45px;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: var(--gray-light);
+            padding: 10px;
+            border-radius: var(--radius);
+        }
+        
+        .tab-btn {
+            padding: 14px 28px;
+            background-color: transparent;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--secondary);
+        }
+        
+        .tab-btn:hover {
+            background-color: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+        }
+        
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color:black;
+            box-shadow: 0 5px 15px rgba(99, 102, 241, 0.3);
+        }
+        
+        .project-content {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 45px;
+            box-shadow: var(--shadow);
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .project-content.active {
+            display: block;
+        }
+        
+        .project-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .project-icon {
+            font-size: 3rem;
+            margin-right: 25px;
+        }
+        
+        .project-title {
+            font-size: 2rem;
+            color: var(--secondary);
+        }
+        
+        .project-tools {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        
+        .tool-tag {
+            background: linear-gradient(135deg, #e0e7ff, #dbeafe);
+            color: var(--primary-dark);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        
+        .project-desc {
+            color: var(--gray);
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .project-result {
+            background: linear-gradient(135deg, #f0f9ff, #f5f3ff);
+            padding: 25px;
+            border-radius: var(--radius);
+            border-left: 5px solid var(--primary);
+        }
+        
+        .project-result h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+
+        .contact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 1rem;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            text-align: center;
+            border-radius: 50%;
+            background: var(--light-bg);
+            color: var(--primary-color);
+            margin: 0 8px;
+            transition: all 0.3s;
+            border: 2px solid var(--accent-color);
+        }
+
+        .social-links a:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            padding: 12px 35px;
+            border-radius: 25px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(94, 158, 214, 0.3);
+        }
+
+        .btn-outline-custom {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 12px 35px;
+            border-radius: 25px;
+            background: transparent;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        footer {
+            background: var(--dark-bg);
+            color: white;
+            padding: 30px 0;
+        }
+
+        .cert-badge {
+            background: var(--light-bg);
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin: 5px;
+            display: inline-block;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">J KISHORE RAM</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-10 mx-auto text-center hero-content">
+                    <h1 class="hero-title">J KISHORE RAM</h1>
+                    <p class="hero-subtitle">Data Scientist & Analyst</p>
+                    <p class="hero-description">M.Sc. Data Science Student | Passionate about Machine Learning, Data Analytics & Building Intelligent Solutions</p>
+                    <a href="#contact" class="btn btn-outline-custom btn-lg me-3">Get In Touch</a>
+                    <a href="#projects" class="btn btn-outline-custom btn-lg">View My Work</a>
+                    <a href="https://drive.google.com/file/d/1RSyJXHfRJBL7VMb5b3eLJMHqUmxOQidr/view?usp=drive_link" class="btn btn-outline-custom btn-lg">Download Resume</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding" style="background: white;">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <h2 class="section-title">About Me</h2>
+                    <p class="section-subtitle">Turning Data into Actionable Insights</p>
+                    <p class="lead">I'm a passionate Data Science student currently pursuing my M.Sc. in Data Science at St. Xavier's College, Tirunelveli. With a strong foundation in computer applications and hands-on experience in data analysis and machine learning, I specialize in building predictive models and creating data-driven solutions.</p>
+                    <p>My expertise spans across Python programming, machine learning algorithms, data visualization tools like Power BI and Tableau, and database management. I'm driven by the challenge of extracting meaningful insights from complex datasets and deploying practical solutions that make a real-world impact.</p>
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <p><strong><i class="fas fa-map-marker-alt text-primary me-2"></i>Location:</strong> Tirunelveli, Tamil Nadu, India</p>
+
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong><i class="fas fa-envelope text-primary me-2"></i>Email:</strong> jkishoreram10@gmail.com</p>
+        
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section-padding" style="background: var(--light-bg);">
+        <div class="container">
+            <h2 class="section-title text-center">Education</h2>
+            <p class="section-subtitle text-center">Academic Background</p>
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="card education-card">
+                            <span class="date-badge">June 2024 – April 2026</span>
+                            <h4 class="mt-2">M.Sc. in Data Science</h4>
+                            <h5 class="text-primary">St. Xavier's College, Tirunelveli</h5>
+                            <p class="mb-0"><strong>Percentage:</strong> 83% | <strong>Location:</strong> Tirunelveli, Tamil Nadu, India</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="card education-card">
+                            <span class="date-badge">April 2021 – April 2024</span>
+                            <h4 class="mt-2">Bachelor of Computer Applications (BCA)</h4>
+                            <h5 class="text-primary">Sri Krishna Arts and Science College</h5>
+                            <p class="mb-0"><strong>Percentage:</strong> 78% | <strong>Location:</strong> Coimbatore, Tamil Nadu</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section-padding" style="background: white;">
+        <div class="container">
+            <h2 class="section-title text-center">Experience</h2>
+            <p class="section-subtitle text-center">Professional Journey</p>
+            <div class="row">
+                <div class="col-lg-10 mx-auto">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="card experience-card">
+                            <span class="date-badge">May 2025 – Jun 2025</span>
+                            <h4 class="mt-2">Intern Trainee</h4>
+                            <h5 class="text-primary">InnovateTN (Powered by Forge)</h5>
+                            <p class="text-muted mb-2">Tirunelveli, Tamil Nadu, India</p>
+                            <ul>
+                                <li>Built and deployed a hybrid ensemble ML model for diabetes prediction using Python</li>
+                                <li>Applied EDA, feature engineering, SMOTE, and model evaluation techniques</li>
+                                <li>Deployed ML model into a mobile application, worked with Ubuntu, Arduino data concepts, and Figma-based UI design</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="card experience-card">
+                            <span class="date-badge">Feb 2025 – May 2025</span>
+                            <h4 class="mt-2">Data Analyst Intern</h4>
+                            <h5 class="text-primary">AgileTribers</h5>
+                            <p class="text-muted mb-2">Hybrid / Remote</p>
+                            <ul>
+                                <li>Collected, cleaned, and organized large datasets to ensure data accuracy and consistency</li>
+                                <li>Performed Exploratory Data Analysis (EDA) to identify trends and actionable insights</li>
+                                <li>Built dashboards and reports using Excel, Python, SQL, and Power BI to support data-driven decisions</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+    <!-- Tabbed Skills Section -->
+
+<!-- Tabbed Skills Section -->
+<section id="skills" class="skills-section">
+    <div class="container">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-container">
+            <div class="skills-tabs">
+                <button class="skill-tab-btn active" data-skill-tab="programming">
+                    Programming
+                </button>
+                <button class="skill-tab-btn" data-skill-tab="data-analysis">
+                   Data Analysis and Visualization
+                </button>
+                <button class="skill-tab-btn" data-skill-tab="databases">
+                    Databases & Querying
+                </button>
+                <button class="skill-tab-btn" data-skill-tab="web-technologies">
+                    Web Technologies
+                </button>
+                <button class="skill-tab-btn" data-skill-tab="machine-learning">
+                    Machine Learning
+                </button>
+                <button class="skill-tab-btn" data-skill-tab="tools">
+                    Tools & Others
+                </button>
+            </div>
+            
+            <!-- Programming Skills -->
+            <div class="skill-content active" id="programming">
+                <div class="skill-content-header">
+                    <div class="skill-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="skill-content-title">Programming</h3>
+                </div>
+                <ul class="skill-list">
+                    <li class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Python</span>
+                        </div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Java</span>
+                        </div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-check-circle"></i>
+                            <span>PHP</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Data Analysis Skills -->
+            <div class="skill-content" id="data-analysis">
+                <div class="skill-content-header">
+                    <div class="skill-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3 class="skill-content-title">Data Analysis and Visualization</h3>
+                </div>
+                <ul class="skill-list">
+                    <li class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Microsoft Excel</span>
+                        </div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Power BI</span>
+                        </div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Tableau</span>
+                        </div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Exploratory Data Analysis (EDA)</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+             <!-- Database and Querying -->
+            <div class="skill-content" id="databases">
+                <div class="skill-content-header">
+                    <div class="skill-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3 class="skill-content-title">Databases & Querying</h3>
+                </div>
+                <ul class="skill-list">
+                    <li class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-check-circle"></i>
+                            <span>MySQL</span>
+                        </div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-check-circle"></i>
+                            <span>MongoDB</span>
+                        </div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Cassandra</span>
+                        </div>
+                    </li>
+                    <!-- Removed duplicate EDA item from databases section -->
+                </ul>
+            </div>
+            
+            <!-- Web Technologies -->
+            <div class="skill-content" id="web-technologies">
+                <div class="skill-content-header">
+                    <div class="skill-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="skill-content-title">Web Technologies</h3>
+                </div>
+                <ul class="skill-list">
+                    <li class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-check-circle"></i>
+                            <span>HTML</span>
+                        </div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-check-circle"></i>
+                            <span>CSS</span>
+                        </div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Bootstrap</span>
+                        </div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-check-circle"></i>
+                            <span>JavaScript</span>
+                        </div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-check-circle"></i>
+                            <span>PHP</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Machine Learning Skills -->
+            <div class="skill-content" id="machine-learning">
+                <div class="skill-content-header">
+                    <div class="skill-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="skill-content-title">Machine Learning</h3>
+                </div>
+                <ul class="skill-list">
+                    <li class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Supervised Learning (Classification & Regression)</span>
+                        </div>
+                       
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Ensemble Models (Random Forest, XGBoost)</span>
+                        </div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Support Vector Machines (SVM)</span>
+                        </div>
+                        
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Feature Engineering & Data Preprocessing</span>
+                        </div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Model Evaluation & Validation</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- Tools & Others -->
+            <div class="skill-content" id="tools">
+                <div class="skill-content-header">
+                    <div class="skill-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="skill-content-title">Tools & Other Skills</h3>
+                </div>
+                <ul class="skill-list">
+                    <li class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Git & GitHub</span>
+                        </div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-check-circle"></i>
+                            <span>MIT App Inventor</span>
+                        </div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Figma</span>
+                        </div>
+                    </li>
+                    <li class="skill-item">
+                        <div class="skill-name">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Arduino</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Projects Section - Single Layout with Tabs -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Projects</h2>
+            <div class="projects-container">
+                <div class="projects-tabs">
+                    <button class="tab-btn active" data-tab="project1">Diabetes Prediction</button>
+                    <button class="tab-btn" data-tab="project2">Retail Analysis</button>
+                    <button class="tab-btn" data-tab="project3">Nike Sales</button>
+                    <button class="tab-btn" data-tab="project4">Road Accident</button>
+                </div>
+                
+                <div class="project-content active" id="project1">
+                    <div class="project-header">
+                        <h3 class="project-title">Hybrid Ensemble Learning for Early Diabetes Prediction</h3>
+                    </div>
+                    <div class="project-tools">
+                        <span class="tool-tag">Python</span>
+                        <span class="tool-tag">Machine Learning</span>
+                        <span class="tool-tag">MIT App Inventor</span>
+                        <span class="tool-tag">Scikit-Learn</span>
+                        <span class="tool-tag">SMOTE</span>
+                    </div>
+                    <p class="project-desc">
+                        Developed a hybrid ensemble machine learning model combining SVM, Random Forest, XGBoost, and Neural Networks for early diabetes prediction. Applied SMOTE for handling class imbalance and performed comprehensive feature engineering to improve model accuracy. The trained model was integrated with a mobile application using MIT App Inventor for real-time predictions.
+                    </p>
+                    <div class="project-result">
+                        <h4>Key Results</h4>
+                        <p>Successfully deployed the ensemble model into a real-time mobile application, achieving improved prediction accuracy compared to individual models. The application provides accessible diabetes risk assessment for users with a user-friendly interface.</p>
+                    </div>
+                </div>
+                
+                <div class="project-content" id="project2">
+                    <div class="project-header">
+                        <div class="project-icon">🛒</div>
+                        <h3 class="project-title">Retail Customer Behavior & Shopping Trends Analysis</h3>
+                    </div>
+                    <div class="project-tools">
+                        <span class="tool-tag">Python</span>
+                        <span class="tool-tag">SQL</span>
+                        <span class="tool-tag">Power BI</span>
+                        <span class="tool-tag">Data Analysis</span>
+                    </div>
+                    <p class="project-desc">
+                        End-to-end retail analytics project analyzing customer behavior and shopping trends. Utilized Python for data processing and statistical analysis, SQL for database querying, and Power BI for creating interactive dashboards. The project focused on identifying key performance indicators (KPIs) and generating actionable insights for business optimization.
+                    </p>
+                    <div class="project-result">
+                        <h4>Key Results</h4>
+                        <p>Generated actionable insights through statistical exploration to optimize retail strategies. Created comprehensive Power BI dashboards that track KPIs and visualize business performance, enabling data-driven decision making for inventory management and marketing strategies.</p>
+                    </div>
+                </div>
+                
+                <div class="project-content" id="project3">
+                    <div class="project-header">
+                        <h3 class="project-title">Nike Sales Performance & Market Trends Analysis</h3>
+                    </div>
+                    <div class="project-tools">
+                        <span class="tool-tag">Tableau</span>
+                        <span class="tool-tag">Data Visualization</span>
+                        <span class="tool-tag">Business Intelligence</span>
+                    </div>
+                    <p class="project-desc">
+                        Built an interactive Tableau dashboard to analyze Nike sales performance and market trends across different regions and product categories. The dashboard visualizes sales, profit margins, regional performance, and seasonal trends to uncover growth opportunities and inform strategic decisions.
+                    </p>
+                    <div class="project-result">
+                        <h4>Key Results</h4>
+                        <p>Identified key growth opportunities and provided actionable insights for sales strategy optimization and inventory management. The dashboard enables stakeholders to track performance metrics and make informed business decisions based on real-time data visualization.</p>
+                    </div>
+                </div>
+                
+                <div class="project-content" id="project4">
+                    <div class="project-header">
+                      
+                        <h3 class="project-title">Road Accident Analysis</h3>
+                    </div>
+                    <div class="project-tools">
+                        <span class="tool-tag">Microsoft Excel</span>
+                        <span class="tool-tag">Pivot Tables</span>
+                        <span class="tool-tag">Data Analysis</span>
+                        <span class="tool-tag">Charts</span>
+                    </div>
+                    <p class="project-desc">
+                        Comprehensive analysis of road accident data using Microsoft Excel. Utilized Pivot Tables, charts, and advanced Excel functions to identify trends, risk factors, and patterns in accident occurrences. Analyzed data based on location, time, weather conditions, and accident causes to provide insights for safety improvements.
+                    </p>
+                    <div class="project-result">
+                        <h4>Key Results</h4>
+                        <p>Created an interactive dashboard that visualizes accident frequency by location, time, and cause. Identified high-risk areas and times, providing valuable insights for traffic management and accident prevention strategies to improve road safety.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding" style="background: var(--light-bg);">
+        <div class="container">
+            <h2 class="section-title text-center">Get In Touch</h2>
+            <p class="section-subtitle text-center">Let's Connect!</p>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h5>Email</h5>
+                        <p>jkishoreram10@gmail.com</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h5>Phone</h5>
+                        <p>+91 9994330263</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h5>Location</h5>
+                        <p>Tirunelveli, Tamil Nadu, India</p>
+                    </div>
+                </div>
+            </div>
+            <div class="social-links text-center mt-5">
+                <a href="https://github.com/Jkr1020" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/kishore-ram-j-3513b4343/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-2">&copy; 2024 J Kishore Ram. All rights reserved.</p>
+            <p class="mb-0" style="font-size: 0.9rem; opacity: 0.8;">Built with passion for Data Science & Analytics</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const navHeight = document.querySelector('.navbar').offsetHeight;
+                    const targetPosition = target.offsetTop - navHeight;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+/* ---------- Skills Tabs ---------- */
+document.querySelectorAll('.skill-tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.skill-tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.skill-content').forEach(c => c.classList.remove('active'));
+
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.skillTab).classList.add('active');
+    });
+});
+
+/* ---------- Projects Tabs ---------- */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.project-content').forEach(c => c.classList.remove('active'));
+
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+});
+
+
+        // Active navigation highlight
+        window.addEventListener('scroll', function() {
+            let scrollPosition = window.scrollY;
+            
+            document.querySelectorAll('section[id]').forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+
+        // Add scroll animation for cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
